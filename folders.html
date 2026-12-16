@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HomeFit — Мои папки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/folders.css">
+</head>
+<body class="folders-page">
+  <header class="folders-header">
+    <div class="folders-header__inner">
+      <a class="folders-brand" href="index.html#top" aria-label="На главную HomeFit">
+        <img src="img/HomeFit.svg" alt="HomeFit">
+      </a>
+      <nav class="folders-nav" aria-label="Главная навигация">
+        <a href="index.html#workouts">Готовые комплексы</a>
+        <a href="index.html#tips">Советы дня</a>
+        <a href="index.html#about">О проекте</a>
+      </nav>
+      <a class="folders-nav__button" href="index.html#workouts" aria-label="Вернуться к комплексам" aria-current="page">
+        <img src="img/folders-default.svg" alt="Мои папки">
+      </a>
+    </div>
+  </header>
+
+  <main class="folders-main">
+    <div class="folders-main__inner">
+      <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+        <a href="index.html#top">Главная</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Мои папки</span>
+      </nav>
+
+      <h1>Мои папки</h1>
+
+      <section class="folders-grid" aria-label="Подборки тренировок">
+        <article class="folder-card">
+          <div class="folder-card__cover">
+            <img src="img/card-back.png" alt="Тренировка для спины">
+            <button class="folder-card__edit" type="button" aria-label="Изменить папку «Все тренировки»">
+              <img class="edit-default" src="img/edit-default.svg" alt="">
+              <img class="edit-active" src="img/edit-active.svg" alt="">
+            </button>
+          </div>
+          <div class="folder-card__info">
+            <h2>Все тренировки</h2>
+            <p>5 тренировок</p>
+          </div>
+        </article>
+
+        <article class="folder-card">
+          <div class="folder-card__cover">
+            <img src="img/hero-photo.png" alt="Упражнение на коврике">
+            <button class="folder-card__edit" type="button" aria-label="Изменить папку «Любимые»">
+              <img class="edit-default" src="img/edit-default.svg" alt="">
+              <img class="edit-active" src="img/edit-active.svg" alt="">
+            </button>
+          </div>
+          <div class="folder-card__info">
+            <h2>Любимые</h2>
+            <p>2 тренировки</p>
+          </div>
+        </article>
+
+        <article class="folder-card">
+          <div class="folder-card__cover">
+            <img src="img/card-core.png" alt="Упражнение для мышц кора">
+            <button class="folder-card__edit" type="button" aria-label="Изменить папку «Мышцы кора»">
+              <img class="edit-default" src="img/edit-default.svg" alt="">
+              <img class="edit-active" src="img/edit-active.svg" alt="">
+            </button>
+          </div>
+          <div class="folder-card__info">
+            <h2>Мышцы кора</h2>
+            <p>2 тренировки</p>
+          </div>
+        </article>
+
+        <article class="folder-card">
+          <div class="folder-card__cover">
+            <img src="img/card-press.png" alt="Упражнение на мышцы пресса">
+            <button class="folder-card__edit" type="button" aria-label="Изменить папку «На пресс»">
+              <img class="edit-default" src="img/edit-default.svg" alt="">
+              <img class="edit-active" src="img/edit-active.svg" alt="">
+            </button>
+          </div>
+          <div class="folder-card__info">
+            <h2>На пресс</h2>
+            <p>1 тренировка</p>
+          </div>
+        </article>
+      </section>
+
+      <button class="create-folder" type="button" aria-label="Создать папку">
+        <img class="create-folder-default" src="img/create-folder.svg" alt="Создать папку">
+        <img class="create-folder-hover" src="img/create-folder-hover.svg" alt="">
+      </button>
+    </div>
+  </main>
+
+  <footer class="folders-footer">
+    <div class="folders-footer__inner">
+      <a class="folders-brand" href="index.html#top" aria-label="На главную HomeFit">
+        <img src="img/HomeFit.svg" alt="HomeFit">
+      </a>
+      <nav class="folders-footer__nav" aria-label="Ссылки в подвале">
+        <span class="contact-label">Контакты</span>
+        <span>Telegram канал</span>
+        <span class="year-label">2026</span>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

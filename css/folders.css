@@ -1,0 +1,345 @@
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #171515;
+  background: #fff9f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --page-paper: #fff9f3;
+  --page-ink: #171515;
+  --page-line: #4d4744;
+  --page-muted: #77716c;
+  --page-tile: #e0d3c2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.folders-page {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--page-paper);
+}
+
+.folders-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.folders-header {
+  min-height: clamp(72px, 5.4167vw, 104px);
+  border-bottom: 2px solid var(--page-line);
+  background: var(--page-paper);
+}
+
+.folders-header__inner {
+  width: calc(100% - clamp(32px, calc(35vw - 84px), 558px));
+  max-width: 1362px;
+  min-height: inherit;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0;
+}
+
+.folders-brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.folders-brand img {
+  display: block;
+  width: clamp(72px, 7.5vw, 144px);
+  height: clamp(22px, 2.2917vw, 44px);
+}
+
+.folders-nav {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: clamp(14px, 2.0833vw, 40px);
+  margin: 0 0 0 auto;
+  font-size: clamp(14px, 1.0417vw, 20px);
+  line-height: clamp(18px, 1.25vw, 24px);
+}
+
+.folders-nav a,
+.folders-footer__nav a {
+  transition: color .18s ease;
+}
+
+.folders-nav a:hover,
+.folders-footer__nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.folders-nav a:active,
+.folders-footer__nav a:active {
+  color: var(--page-muted);
+}
+
+.folders-nav__button {
+  display: block;
+  flex: 0 1 clamp(180px, 16.9271vw, 325px);
+  width: clamp(180px, 16.9271vw, 325px);
+  height: clamp(40px, 2.7604vw, 53px);
+  margin-left: clamp(14px, 2.0833vw, 40px);
+}
+
+.folders-nav__button img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.folders-main {
+  width: calc(100% - clamp(32px, calc(35vw - 84px), 558px));
+  max-width: 1362px;
+  margin-inline: auto;
+  padding-block: clamp(28px, 2.5vw, 48px) clamp(56px, 8vw, 150px);
+}
+
+.folders-main__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumbs span:last-child {
+  color: var(--page-muted);
+}
+
+.folders-main h1 {
+  margin: 0 0 clamp(24px, 2vw, 38px);
+  text-align: center;
+  font-size: clamp(28px, 2.2vw, 42px);
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.folders-grid {
+  display: grid;
+  width: min(100%, 1360px);
+  margin-inline: auto;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 229px), 1fr));
+  justify-content: center;
+  justify-items: center;
+  gap: 20px;
+}
+
+.folder-card {
+  width: 100%;
+  max-width: 325px;
+  min-width: 0;
+}
+
+.folder-card__cover {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 325 / 329;
+  border-radius: 18px;
+  background: var(--page-tile);
+}
+
+.folder-card__cover::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+}
+
+.folder-card__cover:hover::after {
+  opacity: .2;
+}
+
+.folder-card__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.folder-card__edit {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+  width: 41px;
+  height: 41px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.folder-card__edit img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.folder-card__edit .edit-active {
+  display: none;
+}
+
+.folder-card__edit:hover .edit-default,
+.folder-card__edit:active .edit-default {
+  display: none;
+}
+
+.folder-card__edit:hover .edit-active,
+.folder-card__edit:active .edit-active {
+  display: block;
+}
+
+.folder-card__info {
+  display: grid;
+  gap: 16px;
+  padding: 16px 4px 0;
+}
+
+.folder-card__info h2 {
+  margin: 0;
+  font-size: clamp(17px, 1.25vw, 22px);
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.folder-card__info p {
+  margin: 0;
+  color: var(--page-muted);
+  font-size: 15px;
+}
+
+
+.create-folder {
+  position: relative;
+  justify-self: center;
+  width: 250px;
+  max-width: 100%;
+  margin-top: clamp(42px, 7vw, 128px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.create-folder img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.create-folder .create-folder-hover {
+  display: none;
+}
+
+.create-folder:hover .create-folder-default,
+.create-folder:active .create-folder-default {
+  display: none;
+}
+
+.create-folder:hover .create-folder-hover,
+.create-folder:active .create-folder-hover {
+  display: block;
+}
+
+.folders-footer {
+  height: 120px;
+  min-height: 120px;
+  padding: 0;
+  border-top: 1px solid #49423e;
+}
+
+.folders-footer__inner {
+  width: calc(100% - clamp(32px, calc(35vw - 84px), 558px));
+  max-width: 1362px;
+  min-height: 120px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.folders-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: clamp(18px, 2.7604vw, 53px);
+  color: #000;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 19px;
+  white-space: nowrap;
+}
+
+.folders-footer__nav .contact-label {
+  width: 79px;
+  text-align: center;
+}
+
+.folders-footer__nav a {
+  width: 120px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.folders-footer__nav .year-label {
+  width: 44px;
+  text-align: center;
+}
+
+.folders-footer__nav .contact-label:hover,
+.folders-footer__nav .year-label:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.folders-footer__nav .contact-label:active,
+.folders-footer__nav .year-label:active {
+  color: var(--page-muted);
+}
+
+.folders-nav a:focus-visible,
+.folders-nav__button:focus-visible,
+.folders-footer a:focus-visible,
+.breadcrumbs a:focus-visible,
+.folder-card__edit:focus-visible,
+.create-folder:focus-visible {
+  outline: 2px solid var(--page-ink);
+  outline-offset: 4px;
+}
