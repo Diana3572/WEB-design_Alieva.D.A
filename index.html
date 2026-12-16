@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HomeFit — Главная</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=9">
+
+</head>
+<body>
+  <header class="header">
+    <div class="container header-container">
+    <a href="#top" class="wordmark" aria-label="HomeFit"><img src="img/HomeFit.svg" alt="HomeFit"></a>
+    <nav class="nav" aria-label="Главная навигация">
+      <a href="#workouts">Готовые комплексы</a>
+      <a href="#tips">Советы дня</a>
+      <a href="#about">О проекте</a>
+    </nav>
+    <a class="folders" href="folders.html" aria-label="Мои папки"><img class="folders-default" src="img/folders-default.svg" alt=""><img class="folders-hover" src="img/folders-hover.svg" alt=""><img class="folders-pressed" src="img/folders-pressed.svg" alt=""></a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-layout container">
+        <button class="hero-arrow previous" type="button" aria-label="Предыдущий комплекс"><img src="img/hero-arrow-left.svg" alt=""></button>
+        <div class="hero-content">
+          <h1 id="hero-title">Рельефная спина</h1>
+          <p id="hero-description">Комплекс для укрепления мышц спины и улучшения осанки. Начните с лёгкой разминки плеч и шеи. Затем выполните тягу гантели в наклоне, упражнение «супермен» и сведение лопаток — по 3 подхода в комфортном темпе. Завершите тренировку мягкой растяжкой.</p>
+          <a href="complex.html" class="hero-button" aria-label="Посмотреть комплекс «Рельефная спина»"></a>
+        </div>
+        <button class="hero-arrow next" type="button" aria-label="Следующий комплекс"><img src="img/hero-arrow-right.svg" alt=""></button>
+      </div>
+    </section>
+
+    <section class="workouts" id="workouts">
+      <div class="container workouts-container">
+      <h2>Найди тренировку по вкусу</h2>
+      <div class="tools"><label>Категории</label><div class="category-select"><button class="category-toggle" type="button" aria-expanded="false" data-category="all"><span>Все</span></button><div class="category-options" hidden><button type="button" data-category="all">Все комплексы</button><button type="button" data-category="spine">Спина</button><button type="button" data-category="press">Пресс</button><button type="button" data-category="core">Мышцы кора</button><button type="button" data-category="legs">Ноги</button><button type="button" data-category="cardio">Кардио</button></div></div><button type="button" class="filter" aria-label="Применить фильтр">Фильтровать</button></div>
+      <div class="cards">
+        <article class="workout-card" data-category="spine"><div class="photo-wrap"><img src="img/card-back.png" alt="Планка с поворотом корпуса"><img class="favorite" src="img/star.svg" alt="Добавить в избранное"></div><h3>Крепкая спина</h3><p>Уровень сложности: Начальный<br>Время комплекса: 00 ч 15 мин</p></article>
+        <article class="workout-card" data-category="press"><div class="photo-wrap"><img src="img/card-press.png" alt="Упражнение на мышцы пресса"><img class="favorite" src="img/star.svg" alt="Добавить в избранное"></div><h3>Пресс за 15 минут</h3><p>Уровень сложности: Высокий<br>Время комплекса: 00 ч 00 мин</p></article>
+        <article class="workout-card" data-category="core"><div class="photo-wrap"><img src="img/card-core.png" alt="Упражнение с гантелями лёжа"><img class="favorite" src="img/star.svg" alt="Добавить в избранное"></div><h3>Мышцы кора</h3><p>Уровень сложности: Средний<br>Время комплекса: 00 ч 00 мин</p></article>
+        <!-- Эти две карточки изначально скрыты и появляются при нажатии «ещё». -->
+        <article class="workout-card extra-workout" data-category="legs" hidden><div class="photo-wrap"><img src="img/hero-photo.png" alt="Выполнение выпадов с гантелью"><img class="favorite" src="img/star.svg" alt="Добавить в избранное"></div><h3>Выпады с гантелью</h3><p>Уровень сложности: Средний<br>Время комплекса: 00 ч 20 мин</p></article>
+        <article class="workout-card extra-workout" data-category="cardio" hidden><div class="photo-wrap"><img src="img/about-clean.png" alt="Кардиотренировка на беговой дорожке"><img class="favorite" src="img/star.svg" alt="Добавить в избранное"></div><h3>Кардио для всего тела</h3><p>Уровень сложности: Начальный<br>Время комплекса: 00 ч 25 мин</p></article>
+      </div>
+      <p class="filter-empty" id="filter-empty" aria-live="polite" hidden>По этой категории тренировок пока нет. Выберите другую категорию или сбросьте фильтр.</p>
+      <!-- Кнопка показывает и скрывает две дополнительные карточки. -->
+      <button class="more" type="button" aria-label="Показать ещё тренировки" aria-expanded="false"><img class="more-line" src="img/more-line.svg" alt=""><span class="more-label">ещё</span></button>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-inner"><div class="about-photo" role="img" aria-label="Спортивная тренировка в розовом образе"><span>HomeFit</span></div><div class="about-copy"><h2>О проекте</h2><p>HomeFit — это проект сайта, который помогает заниматься дома в удобном темпе. Здесь можно подобрать тренировку по цели и уровню, узнать полезные советы и сохранить понравившиеся комплексы в личные папки. Идея проекта — сделать домашние тренировки доступнее и помочь пользователям постепенно выстроить комфортную спортивную привычку.</p></div></div>
+    </section>
+
+    <section class="tips" id="tips">
+      <div class="container tips-container">
+      <h2>Советы дня</h2>
+      <div class="tip-cards">
+        <article class="tip-card"><h3>Для разума</h3><img class="icon" src="img/mind.svg" alt=""><p>Начни день с нескольких минут тишины: отложи телефон и сосредоточься на дыхании. Это поможет настроиться на дела и снизить напряжение.</p></article>
+        <article class="tip-card"><h3>Для тела</h3><img class="icon" src="img/body.svg" alt=""><p>Сделай короткую разминку, чтобы мягко разбудить мышцы и суставы. Даже пять минут движения помогут почувствовать себя бодрее.</p></article>
+        <article class="tip-card"><h3>Для психики</h3><img class="icon" src="img/calm.svg" alt=""><p>Если чувствуешь усталость или напряжение, сделай небольшую паузу и переключись на спокойное занятие. Отдых — важная часть заботы о себе и восстановления сил.</p></article>
+      </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-container"><a href="#top" class="wordmark" aria-label="HomeFit"><img src="img/HomeFit.svg" alt="HomeFit"></a><nav><span class="contact-label">Контакты</span><a href="#tips">Telegram канал</a><span class="year-label">2026</span></nav></div></footer>
+  <script src="js/main.js" defer></script>
+    <script src="js/workout-filter.js?v=3" defer></script>
+</body>
+</html>
